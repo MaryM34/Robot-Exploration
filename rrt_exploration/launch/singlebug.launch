@@ -1,0 +1,40 @@
+<!-- Launch file for the rrt-detector and the assigner -->
+
+
+<launch>
+<arg name="eta" value="1.0"/>
+<arg name="Geta" value="1.0"/>
+<arg name="map_topic" value="/map"/>
+<param name="namespace_init_count" value="1"/>
+
+
+  <node pkg="rrt_exploration" type="bug" name="bug" output="screen">
+  <param name="map_topic" value="$(arg map_topic)"/>
+  </node>
+  
+  <node pkg="rrt_exploration" type="filterbug.py" name="filterbug" output="screen">
+  <param name="map_topic" value="$(arg map_topic)"/>
+  <param name="info_radius" value="1"/> 
+  <param name="costmap_clearing_threshold" value="254"/> 
+  <param name="goals_topic" value="/detected_points"/>
+  <param name="namespace" value=""/> 
+  <param name="n_robots" value="1"/>
+  <param name="rate" value="200"/>
+  <param name = "global_costmap_topics" value="/move_base/global_costmap/costmap"/>
+  </node>
+  
+  <node pkg="rrt_exploration" type="assigner.py" name="assigner" output="screen">
+  <param name="map_topic" value="$(arg map_topic)"/>
+  <param name="global_frame" value="map"/>
+  <param name="info_radius" value="0.5"/> 
+  <param name="info_multiplier" value="3.0"/> 
+  <param name="hysteresis_radius" value="3.0"/> 
+  <param name="hysteresis_gain" value="2.0"/> 
+  <param name="frontiers_topic" value="/filtered_points"/> 
+  <param name="n_robots" value="1"/>
+  <param name="namespace" value=""/>
+  <param name="delay_after_assignement" value="2.0"/>
+  <param name="rate" value="50"/>
+  </node>
+  
+</launch>
